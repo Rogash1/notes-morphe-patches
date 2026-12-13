@@ -1,7 +1,60 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0",
+  "version": "1.0.0",
   "patches": [
+    {
+      "name": "BOOX native ink",
+      "description": "On BOOX E-Ink tablets, the firmware draws the live pen ink straight from the digitizer, like BOOX's own Notes app, instead of the ink trailing the pen. Samsung Notes still records and saves every stroke; its rendering takes over when the pen rests. Pen tool only. Does nothing on other devices.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.samsung.android.app.notes",
+          "name": "Samsung Notes",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F5A623",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.4.48.15",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "inkMode",
+          "title": "Ink mode",
+          "description": "Firmware: the BOOX firmware draws from the digitizer itself (TouchHelper's SF render), and the patch reads the pen points from the digitizer and passes them on to Notes. App: Notes passes each pen point to the E-Ink driver (Onyx scribble API); current firmware shows that ink only when the pen rests. Switch without re-patching: adb shell setprop debug.booxink.mode firmware|app|off",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "firmware",
+          "values": {
+            "Firmware pen renderer (lowest latency)": "firmware",
+            "Direct E-Ink drawing from the app (older firmware)": "app"
+          }
+        },
+        {
+          "key": "idleDelay",
+          "title": "Hand-back delay",
+          "description": "Milliseconds the pen rests on nothing before Samsung's rendering replaces the firmware ink. Shorter shows Samsung's exact pen sooner, longer refreshes less while writing.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 800,
+          "values": {
+            "Short (500 ms)": 500,
+            "Normal (800 ms)": 800,
+            "Long (1500 ms)": 1500
+          }
+        }
+      ]
+    },
     {
       "name": "Backup to folder",
       "description": "Adds a Local backup row to the bottom of the side menu: backs up changed notes as .sdocx files to a folder you choose (any folder, including SD card or a synced folder).",

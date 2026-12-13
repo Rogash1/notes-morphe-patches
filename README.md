@@ -106,9 +106,9 @@ Tested to patch and build against Samsung Notes 4.4.48.15; the live ink itself s
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.4.0](https://github.com/jibon-k/notes-morphe-patches/releases/tag/v1.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;16 patches total
+> **[v1.0.0](https://github.com/Rogash1/notes-morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;17 patches total
 <details open>
-<summary>📦 Samsung Notes&nbsp;&nbsp;•&nbsp;&nbsp;16 patches</summary>
+<summary>📦 Samsung Notes&nbsp;&nbsp;•&nbsp;&nbsp;17 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -118,6 +118,7 @@ Tested to patch and build against Samsung Notes 4.4.48.15; the live ink itself s
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [BOOX native ink](#boox-native-ink) | On BOOX E-Ink tablets, the firmware draws the live pen ink straight from the digitizer, like BOOX's own Notes app, instead of the ink trailing the pen. Samsung Notes still records and saves every stroke; its rendering takes over when the pen rests. Pen tool only. Does nothing on other devices. | • Ink mode<br>• Hand-back delay |
 | [Backup to folder](#backup-to-folder) | Adds a Local backup row to the bottom of the side menu: backs up changed notes as .sdocx files to a folder you choose (any folder, including SD card or a synced folder). |  |
 | [Branding](#branding) | Your own app name, the Notes pen logo as launcher icon, and an accent colour in place of Samsung's blue. | • App name<br>• Accent colour (light theme)<br>• Accent colour (dark theme) |
 | [Crash fixes](#crash-fixes) | Reports no iris scanner, makes Share (PDF, image, Word...) open the app chooser, and finds the pen settings layouts, colour palettes and share provider after a package rename, and keeps Samsung Cloud sync from crashing on Samsung phones. |  |
