@@ -17,6 +17,7 @@ Add them to Morphe: https://morphe.software/add-source?github=jibon-k/notes-morp
 - Samsung Analytics, crash reports, usage surveys, marketing uploads and the Play review prompt are turned off.
 - Optional: hide the Samsung account features and turn off their background services.
 - The app is named "Notes" with its own icon and accent colour, both changeable when patching.
+- Optional, on BOOX E-Ink tablets: the firmware draws the live pen ink, so it no longer trails the pen.
 
 ## Screenshots
 
@@ -77,6 +78,30 @@ Samsung account sign-in is on by default. Open Settings > Sync with Samsung Clou
 This works on Samsung phones too. Notes keeps its own sign-in and doesn't use the account signed in on the phone, because Samsung's account app only works with Samsung's own Notes app.
 
 If you don't want Samsung Cloud at all, turn off Samsung account sign-in and turn on Hide Samsung account features and Turn off Samsung cloud components when patching.
+
+## BOOX native ink
+
+On a BOOX E-Ink tablet, Samsung Notes' ink goes through the normal Android drawing path and trails the pen by several millimetres, even in the Ultrafast refresh mode. The optional **BOOX native ink** patch hands the live ink to the BOOX firmware, which draws it straight from the digitizer like BOOX's own Notes app.
+
+- While the firmware draws, it keeps the pen's touch events from the app, so the patch reads the pen straight from the digitizer, as the Onyx SDK does, and passes each stroke on to Samsung Notes. Notes records, renders and saves every stroke as usual. The firmware ink only covers the moment of writing: when the pen rests (0.8 s by default) or leaves the page, Samsung's own rendering replaces it.
+- It is used for the pen tool, with the pen's colour, width and type (fountain pen, pencil, marker), and for the area eraser, which shows a white trail at the eraser's width until Samsung's result replaces it. The line eraser (removes whole lines), selection, text, highlighter and effect pens draw as before, and so do finger and pen-button input. A finger touch hands the screen back at once, so scrolling and zooming work as usual.
+- It only runs on BOOX devices. On anything else, or after any error, Notes behaves as if the patch weren't applied.
+- It calls the pen functions BOOX firmware adds to Android directly; no Onyx SDK or library is bundled.
+
+Patch options: **Ink mode** and **Hand-back delay**. Ink mode *firmware* (the default) is described above. *App* has Notes feed each pen point to the E-Ink driver instead, for older firmware; current firmware shows that ink only when the pen rests.
+
+For testing without re-patching (the setting is read each time the pen comes near the page):
+
+```
+adb shell setprop debug.booxink.mode firmware   # or: app, off
+adb shell setprop debug.booxink.idle 800        # hand-back delay in ms
+adb shell setprop debug.booxink.width 1.0       # scale the live ink width to match Samsung's stroke
+adb logcat -s BooxNativeInk
+```
+
+The log shows which BOOX functions were found, and each arm and hand-back with the pen, width and page area. If the log says `Hidden API exemption failed` and the BOOX functions show as `-`, the firmware blocks them for apps: `adb shell settings put global hidden_api_policy 1` lifts that (`settings delete global hidden_api_policy` restores it).
+
+Tested to patch and build against Samsung Notes 4.4.48.15; the live ink itself still needs checking on each BOOX firmware.
 
 ## Patches
 

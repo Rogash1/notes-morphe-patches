@@ -4,7 +4,7 @@
 # patcher bundled in the Morphe CLI jar (tools/morphe-cli.jar, fetched with gh on first run).
 cd "$(dirname "$0")/.." || exit 1
 P=$(pwd); O=$P/build/local
-SDK=${ANDROID_HOME:-/opt/android-sdk}; BT=$SDK/build-tools/35.0.0; JAR=$SDK/platforms/android-35/android.jar
+SDK=${ANDROID_HOME:-/opt/android-sdk}; BT=$SDK/build-tools/${BUILD_TOOLS:-35.0.0}; JAR=$SDK/platforms/android-35/android.jar
 JAVA21=${JAVA21:-/usr/lib/jvm/java-21-openjdk/bin/java}
 CLI=$P/tools/morphe-cli.jar
 if [ ! -f "$CLI" ]; then
@@ -12,8 +12,8 @@ if [ ! -f "$CLI" ]; then
 fi
 G=~/.gradle/caches/modules-2/files-2.1
 k() { find $G/$1 -name "$2" | sort | tail -1; }
-KV=2.4.10
-KCP=$(k org.jetbrains.kotlin/kotlin-compiler-embeddable "kotlin-compiler-embeddable-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-stdlib "kotlin-stdlib-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-script-runtime "kotlin-script-runtime-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-reflect "kotlin-reflect-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-daemon-embeddable "kotlin-daemon-embeddable-$KV.jar"):$(k org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm 'kotlinx-coroutines-core-jvm-1.10*.jar'):$(k org.jetbrains/annotations 'annotations-13.0.jar')
+KV=${KOTLIN_VERSION:-2.4.10}
+KCP=$(k org.jetbrains.kotlin/kotlin-compiler-embeddable "kotlin-compiler-embeddable-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-stdlib "kotlin-stdlib-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-script-runtime "kotlin-script-runtime-$KV.jar"):$(k org.jetbrains.kotlin/kotlin-reflect "kotlin-reflect-${KOTLIN_REFLECT_VERSION:-$KV}.jar"):$(k org.jetbrains.kotlin/kotlin-daemon-embeddable "kotlin-daemon-embeddable-$KV.jar"):$(k org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm "kotlinx-coroutines-core-jvm-${COROUTINES_VERSION:-1.10}*.jar"):$(k org.jetbrains/annotations 'annotations-13.0.jar')
 rm -rf "$O"; mkdir -p $O/ext/classes $O/ext/dex $O/classes/extensions
 javac -nowarn --release 17 -cp $JAR -d $O/ext/classes $(find extensions/extension/src/main/java -name '*.java') || exit 1
 java -cp $BT/lib/d8.jar com.android.tools.r8.D8 --min-api 29 --lib $JAR --output $O/ext/dex $(find $O/ext/classes -name '*.class') || exit 1

@@ -31,4 +31,14 @@ public final class Features {
     public static String penDeviceName() {
         return "";
     }
+
+    /** "BOOX native ink" patch: 1 = firmware draws the ink (pen reader feeds Notes), 2 = Notes feeds the E-Ink driver. */
+    public static int booxInkMode() {
+        return 1;
+    }
+
+    /** "BOOX native ink" patch: ms the pen rests before Samsung's rendering replaces the firmware ink. */
+    public static int booxInkIdleMs() {
+        return 800;
+    }
 }
